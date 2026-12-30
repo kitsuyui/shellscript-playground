@@ -34,6 +34,28 @@ If possible, I will write tests.
 `generate-web-icons` supports ImageMagick 7 through `magick` and ImageMagick 6 through `convert`.
 It prefers `magick` when available, and keeps the `convert` fallback while Ubuntu's `imagemagick` package and this repository's CI baseline provide ImageMagick 6.
 
+## ja: スクリプト一覧
+
+`bin/` に含まれるスクリプトです。 PATH に追加すると名前でそのまま実行できます。
+
+| スクリプト | 概要 |
+| --- | --- |
+| `env-run` | カレントディレクトリの `.env` を読み込んだ環境でコマンドを実行します。 `.env` が無い場合は警告を出し、そのままコマンドを実行します。 |
+| `generate-web-icons` | 正方形の入力画像から favicon や apple-touch-icon などの Web アイコンを生成し、 `<image_file>.tar.gz` にまとめます。 ImageMagick が必要です (上記「依存関係」を参照)。 |
+
+使い方は各スクリプトのヘッダコメント、または `env-run --help` を参照してください。
+
+## en: Scripts
+
+Scripts provided in `bin/`. Once the directory is on your `PATH`, run them by name.
+
+| Script | Description |
+| --- | --- |
+| `env-run` | Runs a command with environment variables loaded from `.env` in the current directory. If `.env` is missing, it prints a warning and runs the command unchanged. |
+| `generate-web-icons` | Generates web icons (favicons, apple-touch-icons, etc.) from a square input image and bundles them into `<image_file>.tar.gz`. Requires ImageMagick (see Dependencies above). |
+
+For usage, see each script's header comment or run `env-run --help`.
+
 ## env-run input limits
 
 `env-run` reads `.env` from the current working directory and rejects oversized input before exporting it:
